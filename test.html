@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENDERCROWN | Beyond Genres</title>
+<meta name="description" content="ENDERCROWN — Pop, rap, indie. One sound without boundaries.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090909;
+  --white: #f3dded;
+  --indigo: #7a17fc;
+  --metallic: #7c7a7a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 8%;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 8% 80px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #090909 5%, #090909c9 48%, #09090930),
+    url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1800')
+    center/cover;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--bg), transparent 35%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.eyebrow {
+  color: var(--red);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(75px, 14vw, 175px);
+  line-height: .85;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px white;
+}
+
+.hero p {
+  color: #bbb;
+  max-width: 450px;
+  line-height: 1.8;
+  margin: 35px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 28px;
+  border: 1px solid var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.btn.primary {
+  background: var(--red);
+}
+
+.btn:hover {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+section {
+  padding: 110px 8%;
+}
+
+.section-label {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(45px, 8vw, 85px);
+  margin-bottom: 50px;
+  font-weight: 400;
+}
+
+.music {
+  background: #101010;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.album {
+  transition: .3s;
+}
+
+.album:hover { transform: translateY(-8px); }
+
+.album img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(35%);
+}
+
+.album h3 {
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.album p {
+  color: var(--gray);
+  margin-top: 7px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.album a {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  min-height: 450px;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.about-text p {
+  color: #aaa;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.genres {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+.visual {
+  text-align: center;
+  background:
+    linear-gradient(#090909b8, #090909d9),
+    url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1600')
+    center/cover;
+  padding: 150px 8%;
+}
+
+.visual h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(45px, 9vw, 100px);
+}
+
+.visual p {
+  color: #ccc;
+  margin: 20px 0 35px;
+}
+
+.tour {
+  background: #101010;
+}
+
+.tour-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+  border-bottom: 1px solid #ffffff25;
+  gap: 20px;
+}
+
+.tour-row h3 { font-size: 18px; }
+.tour-row p { color: var(--gray); font-size: 13px; }
+
+footer {
+  text-align: center;
+  padding: 75px 8%;
+}
+
+footer h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 60px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.socials a:hover { color: var(--red); }
+
+footer small { color: #666; }
+
+@media(max-width: 750px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: #101010;
+    flex-direction: column;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .music-grid { grid-template-columns: 1fr; }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-image img { min-height: 300px; }
+
+  .tour-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">ENDER<span>CROWN</span></a>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#music">Music</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#visuals">Visuals</a></li>
+    <li><a href="#tour">Shows</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Independent Artist · No Boundaries</div>
+    <h1>ENDER<br><span>CROWN.</span></h1>
+    <p>
+      Somewhere between the chaos of rap, the emotion of indie,
+      and the energy of pop. No genre. No rules. Just sound.
+    </p>
+    <div class="buttons">
+      <a href="#music" class="btn primary">Explore Music ↗</a>
+      <a href="#about" class="btn">Discover Endercrown</a>
+    </div>
+  </div>
+</header>
+
+<section class="music" id="music">
+  <div class="section-label">01 / THE SOUND</div>
+  <h2 class="section-title">LATEST RELEASES.</h2>
+
+  <div class="music-grid">
+
+    <div class="album">
+      <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=700" alt="Music studio artwork">
+      <h3>AFTER THE END</h3>
+      <p>SINGLE · 2026</p>
+      <a href="#">LISTEN NOW ↗</a>
+    </div>
+
+    <div class="album">
+      <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Night sky album artwork">
+      <h3>STATIC DREAMS</h3>
+      <p>EP · 2026</p>
+      <a href="#">LISTEN NOW ↗</a>
+    </div>
+
+    <div class="album">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700" alt="Concert lights artwork">
+      <h3>NO HALO</h3>
+      <p>SINGLE · 2025</p>
+      <a href="#">LISTEN NOW ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=900" alt="Live music performance">
+  </div>
+
+  <div class="about-text">
+    <div class="section-label">02 / THE ARTIST</div>
+    <h2 class="section-title">NOT MADE TO FIT IN.</h2>
+
+    <p>
+      ENDERCROWN is an artist built around the idea that music
+      shouldn't have boundaries.
+    </p>
+
+    <p>
+      Blending the attitude of rap, the hooks of pop, and the
+      raw atmosphere of indie, Endercrown creates a sound that
+      moves between worlds without belonging to just one.
+    </p>
+
+    <p>
+      Different moods. Different sounds. One identity.
+    </p>
+
+    <div class="genres">POP / RAP / INDIE / EXPERIMENTAL</div>
+  </div>
+</section>
+
+<section class="visual" id="visuals">
+  <div class="section-label">03 / THE EXPERIENCE</div>
+  <h2>HEAR IT.<br>FEEL IT.<br>LIVE IT.</h2>
+  <p>More than music. It's an entire atmosphere.</p>
+  <a href="#music" class="btn primary">ENTER THE WORLD ↗</a>
+</section>
+
+<section class="tour" id="tour">
+  <div class="section-label">04 / LIVE EXPERIENCES</div>
+  <h2 class="section-title">ON THE RADAR.</h2>
+
+  <div class="tour-row">
+    <div>
+      <h3>COMING SOON</h3>
+      <p>New dates and announcements</p>
+    </div>
+    <span>STAY TUNED</span>
+  </div>
+
+  <div class="tour-row">
+    <div>
+      <h3>LIVE SHOWS</h3>
+      <p>Performance announcements</p>
+    </div>
+    <span>2026 / 2027</span>
+  </div>
+</section>
+
+<footer>
+  <div class="section-label">THE WORLD OF ENDERCROWN</div>
+  <h2>ENDER<span style="color:#e52c3b">CROWN.</span></h2>
+
+  <div class="socials">
+    <a href="#">INSTAGRAM</a>
+    <a href="#">SPOTIFY</a>
+    <a href="#">YOUTUBE</a>
+    <a href="#">TIKTOK</a>
+  </div>
+
+  <small>© 2026 ENDERCROWN. ALL RIGHTS RESERVED.</small>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
